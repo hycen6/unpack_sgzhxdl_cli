@@ -1,113 +1,72 @@
 # 三幻美术资源提取指南
 
-本文档详细介绍如何从三幻中提取美术资源，为后续的Spine动态立绘还原做准备。
+本指南以 Android 版《三国志幻想大陆》为例，演示如何通过 MuMu 模拟器和 MT 管理器，将还原 Spine 动态立绘所需的资源导出到电脑。已获取 Root 权限的 Android 手机，也可直接使用 MT 管理器提取。
 
-## 📁 资源目录说明
+## 确认资源目录
 
-### 目标目录位置
-```
-/data/data/com.aligames.star.sgzhxdl.aligames/files/miniRes
-/data/data/com.aligames.star.sgzhxdl.aligames/files/udp
-```
+游戏资源位于 `/data/data/<实际包名>/files/` 下。以九游版为例，包名为 `com.aligames.star.sgzhxdl.aligames`。其他渠道的包名可能不同，请在 MT 管理器中确认实际包名。
 
-**⚠️ 重要说明：**
-- `com.aligames.star.sgzhxdl.aligames` 为包名，请以实际安装的包名为准（此处以九游版本为例）
-- 不同渠道的包名不同，请在设备中确认实际包名
-- `miniRes`为安装包版本所包含的美术资源
-- `udp`为增量更新的美术资源（新皮肤、武将等）
+| 目录 | 内容 |
+| --- | --- |
+| `miniRes/` | 安装包随附的基础美术资源 |
+| `udp/` | 游戏增量更新下载的资源，例如新增武将和皮肤 |
 
-### 目录结构
-美术资源目录（`miniRes、udp`）包含以下内容：
+资源目录下也可能包含 `cri_res/`，其中有 `.usm` 视频及 `.acb`、`.awb` 音频。这些文件需要用专门的工具处理。
 
-- ✅ **美术资源文件** - 本项目需要处理的Spine动画相关文件
-- ❌ **cri_res目录** - 包含CG、主城动画壁纸等视频资源（.usm）和音频文件（.acb、.awb）
-  - 本项目**不支持**处理此类资源
-  - 如需提取此类资源，请使用其他专门工具
+![美术资源目录示例](./static/arts_dir.png)
 
-![美术资源目录](./static/arts_dir.png)
+## 1. 准备提取环境
 
-## 🔧 提取方法（安卓版本）
+### 使用 MuMu 模拟器
 
-### 方案选择
-- **推荐方案**：使用MuMu模拟器（无需root手机）
-- **直接方案**：已root的安卓手机用户
+1. 从 [MuMu 模拟器官网](https://mumu.163.com/) 下载并安装对应平台的版本。
+2. 在 MuMu 中启动或创建一个 Android 实例，然后在该实例的设置中开启 **Root 权限**。Windows 和 macOS 的设置入口随版本而异，请以当前界面为准。修改后如有提示，重启该实例。
+3. 在同一个实例中安装三幻和 [MT 管理器](https://mt2.cn/)。
+4. 启动三幻并等待资源下载完成。要提取更新资源时，请先确认游戏已下载所需内容。
 
-### 第一步：环境准备
+### 使用已 Root 的 Android 手机
 
-#### 1.1 安装MuMu模拟器
-手机已root用户可跳过此步骤。
+在安装了三幻的手机上安装 [MT 管理器](https://mt2.cn/)，并在游戏内下载所需资源。
 
-- 下载并安装 [MuMu模拟器](https://mumu.163.com/)
-- 启动模拟器并创建新的手机/平板设备
-- 在设备设置中**开启root权限**
-- 在模拟器中安装三幻游戏
-- **重要**：首次安装后需要打开游戏，等待完整资源下载完成
+## 2. 将资源打包
 
-#### 1.2 安装MT管理器
-在模拟器或手机中安装 [MT管理器](https://mt2.cn/)
+1. 打开 MT 管理器，在授权弹窗中允许获取 Root 权限。
+2. 打开 `/data/data/<实际包名>/files/`，找到 `miniRes` 或 `udp`。如果看不到包名目录，先检查 MT 管理器是否已获得 Root 权限。
+3. 以 `miniRes` 为例，长按目录并选择「压缩」，将格式选为 ZIP，压缩级别选为「仅存储」。这样可以把大量小文件打成一个包，减少压缩耗时，也便于传输。提取 `udp` 时重复同样的操作即可。
 
-### 第二步：提取资源文件
+![在 MT 管理器中定位资源目录](./static/compress_dir.png)
+![选择压缩操作](./static/compress_step1.png)
+![设置压缩级别](./static/compress_step2.png)
 
-#### 2.1 授权并定位资源目录
-1. 打开MT管理器并授予root权限（如已授权请忽略）
-2. 导航至目录：`/data/data/{实际包名}/files/`
+## 3. 将压缩包传到电脑
 
-![资源目录](./static/compress_dir.png)
+### Windows 上的 MuMu 模拟器
 
-#### 2.2 压缩miniRes目录
-1. 长按 `miniRes` 文件夹
-2. 选择"压缩"操作
-3. 压缩级别选择"仅存储"（压缩速度最快）
-   - 选择原因：美术资源包含大量碎片化文件，压缩便于文件传输
+1. 在模拟器右上角打开「主菜单」→「更多工具」→「共享文件夹」，查看 Android 端和电脑端的共享目录。
+2. 用 MT 管理器将压缩包复制到 Android 端的共享目录。部分版本显示为 `/storage/emulated/0/$MuMu12Shared`，请以当前实例显示的路径为准。
+3. 在共享文件夹面板中选择打开电脑端共享目录，从文件资源管理器中取出压缩包。
 
-![压缩操作目录](./static/compress_step1.png)
-![压缩操作](./static/compress_step2.png)
+参见 [MuMu 官方文件互传教程（Windows）](https://www.mumuplayer.com/help/win/file-transfer-guide.html)。
 
-### 第三步：文件传输
+### macOS 上的 MuMu 模拟器
 
-#### 3.1 移动到共享目录
-- **模拟器用户**：移动到 `/storage/emulated/0/$MuMu12Shared` 目录
-- **手机用户**：移动到 `/storage/emulated/0/` 任意位置
+1. 在 macOS 菜单栏打开 MuMu 的「工具」菜单，找到在 Android 设备中打开共享文件夹的选项。
+2. 在 MT 管理器中将压缩包复制到该共享目录。
+3. 回到「工具」菜单，选择在访达中打开共享文件夹，即可找到压缩包。
 
-![选择目录](./static/seelct_shared_dir.png)
-![选择目录1](./static/move_to_shared_dir.png)
+![在 macOS 中定位 MuMu 共享文件夹](./static/mac_shared_dir2.png)
+![在访达中查看共享文件夹](./static/mac_shared_dir3.png)
 
-#### 3.2 传输到电脑
+参见 [MuMu 官方文件互传教程（macOS）](https://www.mumuplayer.com/help/mac/transfer-files.html)。
 
-**Windows模拟器用户：**
-- 参考 [MuMu官方教程](https://mumu.163.com/help/20230711/35047_1098046.html)
+### Android 手机
 
-**macOS模拟器用户：**
-- 共享文件夹位置：`'/Users/{用户名}/Library/Application Support/com.netease.mumu.nemux/MuMuPlayerProShared.localized'`
-- 将 `{用户名}` 替换为您的实际用户名
-- 打开访达，使用快捷键 `Command + Shift + G` 打开前往文件夹窗口
-<!-- - 如果你的共享文件夹不是此目录（一般不会），可使用 App Cleaner & Uninstaller 等工具快速定位MuMu共享文件夹 -->
+用 MT 管理器将压缩包复制到手机内部存储的 `Download/` 等可访问目录，再通过 USB 数据线或其他文件传输方式复制到电脑。
 
-<!-- ![mac共享文件夹位置](./static/mac_shared_dir1.png) -->
-![mac共享文件夹位置](./static/mac_shared_dir2.png)
-![mac共享文件夹位置](./static/mac_shared_dir3.png)
+## 4. 解压并选择工作目录
 
-**手机用户：**
-- 通过USB数据线、云存储或其他方式将 `miniRes.zip` 传输到电脑
+1. 在电脑上解压 `miniRes.zip` 或 `udp.zip`，确认得到包含资源文件的 `miniRes/` 或 `udp/`。
+2. 若解压目录中有 `cri_res/`，可将它移出工作目录，减少后续扫描的文件量。
+3. 启动工具，选择解压得到的资源目录，按 README 中的[资源处理步骤](./README.md#处理资源)继续操作。
 
-### 第四步：文件处理
-
-#### 4.1 解压文件
-1. 将 `miniRes.zip` 移动到本项目目录下
-2. 解压文件，得到 `miniRes` 目录
-
-![移动文件](./static/move_to_workspace.png)
-![解压文件](./static/unziped.png)
-
-#### 4.2 清理不必要文件
-**重要**：删除 `miniRes` 目录下的 `cri_res` 文件夹
-- 减少后续处理的开销
-- 本项目专注于Spine动画资源处理
-
-![删除cri_res目录](./static/remove_cri_res.png)
-
-以上例举提取miniRes目录过程，提取udp过程相同，请自行操作。
-
-## 🔗 后续步骤
-
-完成美术资源提取后，请继续阅读 [README.md](./README.md)了解如何使用本工具进行Spine动态立绘还原。
+![解压后的资源目录](./static/unziped.png)
